@@ -16,7 +16,7 @@ const stubs = new Map([
 
 // dsh-agent-rewind 静态硬 import `@deepseek-ai/dsh-session/fork` 的 buildForkSeed。
 // 该包是根 devDependency，正常解析就够了；本回退只在**依赖尚未安装**（干净 clone 未跑
-// npm install）时兜底到已安装 DSH 发行版里的**真实现**（同一 rc 版本 0.2.0-rc.2）——不是
+// npm install）时兜底到已安装 DSH 发行版里的**真实现**（同一 rc 版本 0.2.1-rc.5）——不是
 // stub，语义与线上一致。正常解析优先命中，回退不生效。
 const DSH_INSTALL_ROOTS = [
   process.env.DSH_MODULES_ROOT,

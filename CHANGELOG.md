@@ -5,6 +5,15 @@
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-11-03 (DSH 0.2.1-rc.5 runtime alignment)
+
+### Changed
+
+- `dsh-agent-rewind` and `dsh-session-policy`: align the declared DSH runtime with `0.2.1-rc.5` — root `devDependencies`, published `peerDependencies`, the CI-pinned distribution in `composition.yml`, and the version statements in `README.md` / `CONTRIBUTING.md` / `test/composition/README.md`. No tool surface, bundle patch, or plugin source changed.
+- `mop-probe` separately advances to `0.1.2` with the matching `0.2.1-rc.5` peer contract; the read-only schema auditing tool is unchanged.
+- Lockfile re-resolved against the `0.2.1-rc.5` tree. The rc.5 packages pin `zod` at `4.4.3`, so the hoisted `4.6.7` left over from the rc.2 tree drops back to the pinned version.
+- Gates re-run on the installed `0.2.1-rc.5` distribution: 101 unit tests, the Session contract check, and 4 real-Loader composition tests all green; all three packages pack cleanly with `0.2.1-rc.5` peers.
+
 ## [0.5.2] - 2026-10-21 (DSH 0.2.1 compatibility and maintenance-mode cleanup)
 
 - `dsh-agent-rewind` and `dsh-session-policy`: align runtime peer dependencies and real composition tests with DSH `0.2.1-rc.2`. Keep named rewind, session-scoped rules, and diagnostic tools unchanged.

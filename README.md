@@ -1,14 +1,14 @@
 # mop-plugins (MiOpIIk)
 
-Three small, **native-first** extensions for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Targets DSH **0.2.1-rc.2**. DSH owns Agent Teams, subagents, search, skills, approvals, Worktrees, Ralph, and orchestration; this repository does not reimplement them.
+Three small, **native-first** extensions for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Targets DSH **0.2.1-rc.5**. DSH owns Agent Teams, subagents, search, skills, approvals, Worktrees, Ralph, and orchestration; this repository does not reimplement them.
 
 ## Packages
 
 | Package                                                       | Version | Model-facing tools                                          | Why it exists                                                                                                                    |
 | ------------------------------------------------------------- | ------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| [`dsh-agent-rewind`](packages/dsh-agent-rewind/README.md)     | 0.5.2   | `agent_checkpoint`, `agent_rewind`, `agent_checkpoint_list` | Named, Agent-readable checkpoint ledger and Session fork at a recorded boundary; distinct from DSH crash recovery.               |
-| [`dsh-session-policy`](packages/dsh-session-policy/README.md) | 0.5.2   | `session_rule`, `session_doctor`                            | Reversible rules for the calling Session, plus runtime capability and token projection diagnostics. Installs `dsh-agent-rewind`. |
-| [`mop-probe`](packages/mop-probe/README.md)                   | 0.1.1   | `mop_probe_env`                                             | Optional read-only audit of the model-visible JSON Schema surface, including invalid object roots.                               |
+| [`dsh-agent-rewind`](packages/dsh-agent-rewind/README.md)     | 0.5.3   | `agent_checkpoint`, `agent_rewind`, `agent_checkpoint_list` | Named, Agent-readable checkpoint ledger and Session fork at a recorded boundary; distinct from DSH crash recovery.               |
+| [`dsh-session-policy`](packages/dsh-session-policy/README.md) | 0.5.3   | `session_rule`, `session_doctor`                            | Reversible rules for the calling Session, plus runtime capability and token projection diagnostics. Installs `dsh-agent-rewind`. |
+| [`mop-probe`](packages/mop-probe/README.md)                   | 0.1.2   | `mop_probe_env`                                             | Optional read-only audit of the model-visible JSON Schema surface, including invalid object roots.                               |
 
 The **six tools** are optional; no custom executor, model router, Agent Teams implementation, memory engine, or replacement of DSH built-ins is shipped. `mop-probe` is deliberately separate, so ordinary Sessions do not need diagnostic tools.
 
@@ -16,10 +16,10 @@ The **six tools** are optional; no custom executor, model router, Agent Teams im
 
 ```bash
 # Session policy + named checkpoint/rewind ledger (two packages, one command)
-dsh plugin --profile web add dsh-session-policy@0.5.2
+dsh plugin --profile web add dsh-session-policy@0.5.3
 
 # Optional, independent deployment/schema probe
-dsh plugin --profile web add mop-probe@0.1.1
+dsh plugin --profile web add mop-probe@0.1.2
 ```
 
 After changing a running profile, restart the DSH process that owns it (for example, `systemctl --user restart dsh-web.service` if installed as a user service).
