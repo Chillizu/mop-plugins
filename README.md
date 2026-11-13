@@ -1,4 +1,4 @@
-# mop-plugins (MiOpIIk)
+# mop-plugins · DSH extensions
 
 Three small, **native-first** extensions for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Targets DSH **0.2.1-rc.5**. DSH owns Agent Teams, subagents, search, skills, approvals, Worktrees, Ralph, and orchestration; this repository does not reimplement them.
 
@@ -8,9 +8,9 @@ Three small, **native-first** extensions for [DeepSeek Harness (DSH)](https://gi
 | ------------------------------------------------------------- | ------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | [`dsh-agent-rewind`](packages/dsh-agent-rewind/README.md)     | 0.5.3   | `agent_checkpoint`, `agent_rewind`, `agent_checkpoint_list` | Named, Agent-readable checkpoint ledger and Session fork at a recorded boundary; distinct from DSH crash recovery.               |
 | [`dsh-session-policy`](packages/dsh-session-policy/README.md) | 0.5.3   | `session_rule`, `session_doctor`                            | Reversible rules for the calling Session, plus runtime capability and token projection diagnostics. Installs `dsh-agent-rewind`. |
-| [`mop-probe`](packages/mop-probe/README.md)                   | 0.1.2   | `mop_probe_env`                                             | Optional read-only audit of the model-visible JSON Schema surface, including invalid object roots.                               |
+| [`mop-probe`](packages/mop-probe/README.md)                   | 0.1.2   | `mop_probe_env`                                             | Independent, opt-in DSH runtime and tool-schema diagnostics; not a MiOpIIk Agent/IUI component.                                  |
 
-The **six tools** are optional; no custom executor, model router, Agent Teams implementation, memory engine, or replacement of DSH built-ins is shipped. `mop-probe` is deliberately separate, so ordinary Sessions do not need diagnostic tools.
+The **six tools** are optional; no custom executor, model router, Agent Teams implementation, memory engine, or replacement of DSH built-ins is shipped. `mop-probe` is a standalone DSH developer utility, not a MiOpIIk Agent or IUI module. Ordinary Sessions do not need it enabled.
 
 ## Install
 

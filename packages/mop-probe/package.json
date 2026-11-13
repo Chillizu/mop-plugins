@@ -1,6 +1,6 @@
 {
   "name": "mop-probe",
-  "description": "MiOpIIk deployment probe: reports runtime/deployment facts and audits every visible tool schema against the function-calling contract the upstream API enforces (object-root parameters, no null type). Born from an incident where one malformed third-party tool schema failed every turn of a session.",
+  "description": "Read-only DSH developer diagnostics for runtime details and model-visible tool JSON Schema compatibility.",
   "version": "0.1.2",
   "type": "module",
   "license": "MIT",
@@ -15,7 +15,7 @@
     "probe",
     "diagnostics",
     "json-schema",
-    "miopiik"
+    "developer-tools"
   ],
   "repository": {
     "type": "git",

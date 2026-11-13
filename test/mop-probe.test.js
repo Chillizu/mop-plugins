@@ -27,6 +27,20 @@ const WORKSPACE_PLUGINS = [policy, ledger, probe]
 
 const harnessFor = (plugin) => createHarnessFactory(plugin.apply)()
 
+test('mop-probe metadata describes independent DSH diagnostics, not MiOpIIk Agent or IUI', () => {
+  const metadata = JSON.parse(
+    readFileSync(join(PACKAGES, 'mop-probe', 'package.json'), 'utf8'),
+  )
+  assert.match(metadata.description, /DSH.*diagnostics/iu)
+  assert.doesNotMatch(metadata.description, /MiOpIIk/iu)
+  assert.ok(!metadata.keywords.includes('miopiik'))
+  assert.equal(
+    metadata.name,
+    'mop-probe',
+    'keep the installed package identity stable',
+  )
+})
+
 /** 注册一个插件的全部工具，返回模型面 schema（name/description/parameters）。 */
 function registeredSchemas(plugin, options) {
   const harness = harnessFor(plugin)

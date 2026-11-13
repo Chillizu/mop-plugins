@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Documentation / metadata
+
+- Clarify that `mop-probe` is an optional, independent DSH runtime and model-visible tool-schema diagnostic plugin, **not** a MiOpIIk Agent / IUI component. Shorten its displayed package and model-tool descriptions; keep the package name for compatibility. No changes to the diagnostic implementation or tool signature. These source metadata changes are not an npm release yet.
+
 ## [0.5.3] - 2026-11-03 (DSH 0.2.1-rc.5 runtime alignment)
 
 ### Changed

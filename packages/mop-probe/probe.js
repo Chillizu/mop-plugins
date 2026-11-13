@@ -1,7 +1,7 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 
 /**
- * mop-probe 的运行时探针：把「部署事实」与「工具面契约」读出来给模型看。
+ * DSH 独立诊断探针：只读查询运行时/部署事实与模型可见工具的 Schema 契约。
  *
  * ── 为什么存在（事故溯源）──
  * 2026-10-13 的 web profile 上，一个挂在 agent preset 里的第三方探针包以
@@ -262,7 +262,7 @@ export function registerProbe(ctx) {
     defineTool({
       name: 'mop_probe_env',
       description:
-        'Probe this deployment and report runtime facts, or audit the model-facing tool surface. mode "env" returns runtime / deployment (profile, sandbox mode) / session / model facts. mode "tools" audits every visible tool’s JSON Schema against the function-calling contract enforced by the upstream API (object-root parameters, no explicit null type, required ⊆ properties) and lists any violation — a violation here means the API rejects the ENTIRE request, so the whole session fails every turn until the offending tool is unloaded. mode "all" runs both.',
+        'Read-only DSH diagnostics. mode "env" reports runtime, profile, session and model facts; "tools" audits visible tool JSON Schemas for function-calling compatibility (object-root, no null type, declared required keys); "all" runs both. Reports violations without changing tools or session state.',
       parameters: {
         mode: {
           type: 'string',
