@@ -1,7 +1,7 @@
 import { registerProbe } from './probe.js'
 
 /**
- * mop-probe：与 MiOpIIk Agent / IUI 无运行依赖的 DSH 开发者诊断插件。
+ * mop-probe：独立、可选、只读的 DSH 开发者诊断插件。
  * 模型可见工具恰 1 个 —— `mop_probe_env`。
  *
  * mode="env"   运行/部署/会话/模型事实

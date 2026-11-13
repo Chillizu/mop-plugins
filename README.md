@@ -8,9 +8,9 @@ Three small, **native-first** extensions for [DeepSeek Harness (DSH)](https://gi
 | ------------------------------------------------------------- | ------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | [`dsh-agent-rewind`](packages/dsh-agent-rewind/README.md)     | 0.5.3   | `agent_checkpoint`, `agent_rewind`, `agent_checkpoint_list` | Named, Agent-readable checkpoint ledger and Session fork at a recorded boundary; distinct from DSH crash recovery.               |
 | [`dsh-session-policy`](packages/dsh-session-policy/README.md) | 0.5.3   | `session_rule`, `session_doctor`                            | Reversible rules for the calling Session, plus runtime capability and token projection diagnostics. Installs `dsh-agent-rewind`. |
-| [`mop-probe`](packages/mop-probe/README.md)                   | 0.1.2   | `mop_probe_env`                                             | Independent, opt-in DSH runtime and tool-schema diagnostics; not a MiOpIIk Agent/IUI component.                                  |
+| [`mop-probe`](packages/mop-probe/README.md)                   | 0.1.2   | `mop_probe_env`                                             | Independent, opt-in DSH runtime and tool-schema diagnostics.                                                                     |
 
-The **six tools** are optional; no custom executor, model router, Agent Teams implementation, memory engine, or replacement of DSH built-ins is shipped. `mop-probe` is a standalone DSH developer utility, not a MiOpIIk Agent or IUI module. Ordinary Sessions do not need it enabled.
+The **six tools** are optional; no custom executor, model router, Agent Teams implementation, memory engine, or replacement of DSH built-ins is shipped. `mop-probe` is a standalone DSH developer utility with no runtime dependency on other plugin packages. Ordinary Sessions do not need it enabled.
 
 ## Install
 
@@ -51,6 +51,6 @@ Composition tests use the **real** Cordis Loader from an installed DSH distribut
 
 ## History and maintenance
 
-MiOpIIk originally experimented with a multi-layer Agent architecture, but DSH 0.2.x absorbed almost all of it. This repository is now in **maintenance mode**: bug fixes and compatibility checks only. Older design trees, experiment plans, and superseded compatibility notes were removed from the current checkout to avoid being mistaken for runtime documentation; they remain available in Git history (see commit history through 2026-10-13). The local `.local/miopiik-archive/` is intentionally ignored and was not touched by this cleanup.
+Early iterations explored a broader multi-layer Agent architecture, but DSH 0.2.x now provides most of those capabilities natively. This repository is in **maintenance mode**: bug fixes and compatibility checks only. Older design trees, experiment plans, and superseded notes remain in Git history (through 2026-10-13). Local archival material remains ignored and was not changed.
 
 [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
