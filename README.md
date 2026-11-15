@@ -1,6 +1,6 @@
 # mop-plugins · DSH extensions
 
-Three small, **native-first** extensions for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Targets DSH **0.2.1-rc.5**. DSH owns Agent Teams, subagents, search, skills, approvals, Worktrees, Ralph, and orchestration; this repository does not reimplement them.
+Three small, **native-first** extensions for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). Targets DSH **0.2.1-rc.5 → 0.2.2-rc.1** (range `>=0.2.1-rc.5 <0.3.0`). DSH owns Agent Teams, subagents, search, skills, approvals, Worktrees, Ralph, and orchestration; this repository does not reimplement them.
 
 ## Packages
 

@@ -5,7 +5,7 @@ This repository is in maintenance mode. Prefer DSH native APIs and delete an ext
 ## Supported runtime
 
 - Node >= 22.15.
-- DSH **0.2.1-rc.5**. Published DSH peer versions match this prerelease exactly to avoid silent mismatches across incompatible RCs.
+- DSH **0.2.1-rc.5 / 0.2.2-rc.1**. Published DSH peer versions match this prerelease exactly to avoid silent mismatches across incompatible RCs.
 - `dsh-session-policy` and `dsh-agent-rewind` share a lockstep release number. `mop-probe` has a separate version line.
 
 ## Gates
