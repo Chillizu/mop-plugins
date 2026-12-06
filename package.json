@@ -1,7 +1,7 @@
 {
   "name": "mop-plugins",
   "description": "Native-first DSH extension bundles: named rewind, session rules, schema diagnostics",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "private": true,
   "type": "module",
   "license": "MIT",

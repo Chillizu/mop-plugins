@@ -124,7 +124,7 @@ const FIXTURE_LINKS = [
 const WORKSPACE_LINKS = [
   ['@deepseek-ai', 'dsh-tools', 'packages/core/tools'],
   ['@deepseek-ai', 'dsh-llm', 'packages/llm/llm'],
-  // dsh-agent-rewind/ledger.js 静态硬 import `@deepseek-ai/dsh-session/fork` 的
+  // dsh-agent-rewind/ledger.js 旧版回退时动态 import `@deepseek-ai/dsh-session/fork` 的
   // buildForkSeed。裸 import 从**包的 realpath** 向上解析，而不是从配置目录，所以
   // 必须挂在仓库根 node_modules/@deepseek-ai 下，否则该行会 "failed to import"。
   ['@deepseek-ai', 'dsh-session', 'packages/core/session'],

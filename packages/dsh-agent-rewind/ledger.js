@@ -1,7 +1,5 @@
+import { randomUUID } from 'node:crypto'
 import { defineTool } from '@deepseek-ai/dsh-tools'
-// 冷路径 fork 必须复用 DSH 官方的种子构造：它负责补上未闭合尾巴的合成闭合事件。
-// 导入路径与第一方 dsh-api-session-controller 完全一致（@deepseek-ai/dsh-session/fork）。
-import { buildForkSeed } from '@deepseek-ai/dsh-session/fork'
 
 /**
  * dsh-agent-rewind 的账本核心：命名恢复账本的纯逻辑、读写原语与三个模型可见工具。
@@ -455,6 +453,27 @@ export function installAutoCheckpoint(ctx, fs, sandboxPolicy) {
   })
 }
 
+async function forkSessionData(ctx, live, sid, seq, signal) {
+  const agents = optionalSeam(ctx, 'agents')
+  const sessionData = optionalSeam(ctx, 'sessionData')
+  if (typeof agents?.createFromData !== 'function')
+    throw new Error('agent registry cannot publish a fork')
+  signal?.throwIfAborted()
+  // The read-mode open takes a snapshot and releases the parent handle without
+  // writing recovery events back to the parent. A live view preserves buffered events.
+  const source = live
+    ? live.readonlyView()
+    : await sessionData.open(sid, { mode: 'read', signal })
+  signal?.throwIfAborted()
+  const childId = 'session-' + randomUUID()
+  const child = await source.fork(childId, { at: seq })
+  // createFromData takes ownership and closes the data on initialization failure.
+  const handle = await agents.createFromData(child, { mode: 'create', signal })
+  if (handle?.agent?.session?.id !== childId)
+    throw new Error('agent registry did not publish the expected child session')
+  return childId
+}
+
 /**
  * 注册三个模型可见工具。装配层（index.js）只传依赖，逻辑全部留在本文件。
  * @param ctx - 插件 ctx（readAllEvents 需要懒取 sessionQuery / sessionPersistence）
@@ -615,6 +634,29 @@ export function registerLedgerTools(ctx, deps) {
         const seq = entry.seq
 
         const live = sessions.get(sid)
+        // Alpha.4 replaces both legacy Store creation methods with SessionData.
+        if (
+          optionalSeam(ctx, 'sessionData') &&
+          (live
+            ? typeof sessions.fork !== 'function'
+            : typeof sessions.create !== 'function')
+        ) {
+          try {
+            const childId = await forkSessionData(
+              ctx,
+              live,
+              sid,
+              seq,
+              exec.signal,
+            )
+            return `rewound (${live ? 'hot' : 'cold'}): forked ${sid} @ seq ${seq} -> child ${childId}`
+          } catch (error) {
+            throw new Error(
+              `agent_rewind: SessionData fork of ${sid} @ seq ${seq} failed: ${msgOf(error)}`,
+              { cause: error },
+            )
+          }
+        }
         if (live) {
           let child
           try {
@@ -649,6 +691,9 @@ export function registerLedgerTools(ctx, deps) {
         const inheritedCount = seq + 1
         let seed
         try {
+          // This legacy subpath was removed in alpha.4: do not resolve it at plugin load.
+          const { buildForkSeed } =
+            await import('@deepseek-ai/dsh-session/fork')
           seed = buildForkSeed(read.events, seq)
         } catch (error) {
           throw new Error(

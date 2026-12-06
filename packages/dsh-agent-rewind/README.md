@@ -20,6 +20,8 @@ dsh plugin --profile <profile> add dsh-agent-rewind
 
 Restart DSH afterwards, or install `dsh-session-policy` which depends on this package.
 
+Version 0.5.5 supports DSH `0.2.3-alpha.4` using the SessionData API for checkpoints in both loaded and stored sessions. The legacy rewind path is retained for older supported versions. Rewind still creates a new child without writing to the source session.
+
 ## Tools
 
 | Tool                    | Parameters                      | Behavior                                                                                                                                                                                                                                                                                           |

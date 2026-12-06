@@ -829,6 +829,59 @@ test('agent_rewind takes the newest matching label and matches it exactly', asyn
   assert.deepEqual(forks, [['session-root', 7]])
 })
 
+for (const hot of [true, false]) {
+  test(`agent_rewind alpha.4 ${hot ? 'hot' : 'cold'} forks at the recorded event and publishes the child`, async () => {
+    const calls = []
+    const source = {
+      async fork(childId, options) {
+        calls.push(['fork', childId, options])
+        return { id: childId }
+      },
+    }
+    const harness = makeHarness({
+      services: {
+        sessions: {
+          get: (id) =>
+            hot && id === 'session-root'
+              ? { id, readonlyView: () => source }
+              : undefined,
+        },
+        sessionData: {
+          async open(id, { mode }) {
+            calls.push(['open', id, mode])
+            return source
+          },
+        },
+        agents: {
+          async createFromData(child, { mode }) {
+            calls.push(['publish', child.id, mode])
+            return { agent: { session: { id: child.id } } }
+          },
+        },
+      },
+    })
+    harness.disk.set(CHECKPOINTS_PATH, cpLine('alpha', 'session-root', 4))
+    harness.apply()
+    const out = await runTool(
+      harness,
+      'agent_rewind',
+      { sessionId: 'session-root', label: 'alpha' },
+      { agent: rootAgent() },
+    )
+    const childId = out.split(' ').at(-1)
+    assert.match(childId, /^session-[a-f0-9-]{36}$/)
+    assert.equal(
+      out,
+      `rewound (${hot ? 'hot' : 'cold'}): forked session-root @ seq 4 -> child ${childId}`,
+    )
+    assert.deepEqual(calls, [
+      ...(hot ? [] : [['open', 'session-root', 'read']]),
+      ['fork', childId, { at: 4 }],
+      ['publish', childId, 'create'],
+    ])
+  })
+}
+
 test('agent_rewind cold path seeds a new session with events[0..seq]', async () => {
   // 边界落在 step 中间（未闭合尾巴）：合法日志必有 data，buildForkSeed 依赖它。
   const ts = '2026-01-01T00:00:00.000Z'

@@ -5,6 +5,13 @@
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-06
+
+### Fixed
+
+- Rewind 支持 DSH 0.2.3-alpha.4：对已加载与已卸载会话都按记录的事件边界创建子会话，不改原会话。
+- 仅在旧版冷路径加载旧 `buildForkSeed`；新版加载插件时不再依赖已移除的导出。保留旧版路径与检查点格式。
+
 ## [0.5.4] - 2026-11-15 (DSH 0.2.2-rc.1 runtime alignment)
 
 ### Changed
@@ -12,7 +19,6 @@
 - 三个包改用 `engines.dsh` 范围 `>=0.2.1-rc.5 <0.3.0`：DSH 的兼容检查在存在 `engines.dsh` 时以它为准，因此插件在 `0.2.1-rc.5` 与 `0.2.2-rc.1` 上都能加载；原先钉死 `0.2.1-rc.5` 的 `peerDependencies` 同步改为同一范围。
 - `dsh-agent-rewind` / `dsh-session-policy` → `0.5.4`；`mop-probe` → `0.1.3`，`dsh-session-policy` 的依赖指向 `^0.5.4`。工具面、bundle patch 与插件源码未改。
 - 根 `devDependencies` 与 CI composition 基线更新到 `0.2.2-rc.1`，文档同步。
-
 
 ### Documentation / metadata
 
